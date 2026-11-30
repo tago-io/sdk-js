@@ -8,9 +8,9 @@ type AIGenerateMessage =
       /**
        * Up to 5 TagoIO Files URLs from this profile, each up to 5 MB: images
        * (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`) or text (`.txt`, `.csv`,
-       * cut at 100 KB). A request attaches at most 5 distinct files across all
-       * its messages. The Analysis needs a **File** / **Access** policy for
-       * each file, unless the file is public.
+       * cut at 100 KB). A request attaches at most 5 files across all its
+       * messages, counting a file each time it appears. The Analysis needs a
+       * **File** / **Access** policy for each file, unless the file is public.
        */
       files?: string[];
     }
@@ -50,6 +50,11 @@ interface AIGenerateParams {
   };
   /** Maximum output tokens, a positive integer up to 18,000. When omitted, the AI chat default applies. */
   max_output_tokens?: number;
+  /**
+   * Detail level for every image attached to the request. Defaults to `high`.
+   * Only OpenAI-family models read it; other providers ignore it.
+   */
+  image_detail?: "low" | "high" | "original" | "auto";
   /**
    * Seconds to wait for the result before the API answers with a pending job.
    * Defaults to 10; values above 25 wait 25. Must not be negative. Use `0` to
