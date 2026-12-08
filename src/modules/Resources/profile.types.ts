@@ -183,11 +183,17 @@ interface ProfileTokenDataList {
   token?: string;
 }
 
-/** Query for `profiles.tokenList`. */
-interface ProfileTokenListQuery extends Query<
-  ProfileTokenDataList,
-  "name" | "permission" | "expire_time" | "created_at" | "last_used_at"
-> {}
+/**
+ * Query for `profiles.tokenList`. Sorts by `name`, `permission` or `created_at`; filters by `name`, `permission` or
+ * `token`.
+ */
+interface ProfileTokenListQuery extends Omit<
+  Query<ProfileTokenDataList, "name" | "permission" | "created_at">,
+  "filter"
+> {
+  /** Filter object. */
+  filter?: Partial<Pick<ProfileTokenDataList, "name" | "permission" | "token">>;
+}
 
 /** The answer of `profiles.tokenCreate`. The token value is shown only here; store it safely. */
 type ProfileTokenCreateResponse = {
