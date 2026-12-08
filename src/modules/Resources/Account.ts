@@ -79,7 +79,7 @@ class Account extends TagoIOModule<GenericModuleParams> {
   /**
    * Generates and retrieves a new token for the account.
    *
-   * @see {@link https://help.tago.io/portal/en/kb/articles/495-account-token} Account Token
+   * @see {@link https://help.tago.io/portal/en/kb/articles/495-account-token} Profile Token
    *
    * @example
    * ```typescript

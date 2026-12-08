@@ -34,7 +34,7 @@
  * ```ts
  * import { Resources } from "@tago-io/sdk";
  *
- * const resources = new Resources({ token: "your-account-token" });
+ * const resources = new Resources({ token: "your-profile-token" });
  * const devices = await resources.devices.list();
  * ```
  *

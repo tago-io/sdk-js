@@ -30,13 +30,18 @@ import Template from "./Template.ts";
  *
  * This class provides access to all TagoIO API resources including devices, analyses,
  * dashboards, users, billing, and more. It serves as the central hub for managing
- * your TagoIO account and resources using your account token.
+ * your TagoIO account and resources using your Profile Token.
+ *
+ * A Profile Token with `read` permission is refused on `devices.create`, `entities.create`, `entities.edit`, the
+ * entity schema methods (`editSchemaIndex`, `renameField`, `updateField`, `deleteField`, `deleteIndex`),
+ * `run.loginAsUser`, and `notifications.registerDevice` and `unRegisterDevice`. Use a `write` or `full` token for
+ * these.
  *
  * @example Basic usage
  * ```ts
  * import { Resources } from "@tago-io/sdk";
  *
- * const resources = new Resources({ token: "your-account-token" });
+ * const resources = new Resources({ token: "your-profile-token" });
  *
  * // List all devices
  * const devices = await resources.devices.list();
@@ -57,7 +62,7 @@ import Template from "./Template.ts";
  *
  * @example Resource management
  * ```ts
- * const resources = new Resources({ token: "account-token" });
+ * const resources = new Resources({ token: "your-profile-token" });
  *
  * // Manage dashboards
  * const dashboards = await resources.dashboards.list();

@@ -307,17 +307,13 @@ class Profile extends TagoIOModule<GenericModuleParams> {
   /**
    * Retrieves a list of all tokens associated with a specific profile.
    *
-   * @see {@link https://help.tago.io/portal/en/kb/articles/495-account-token} Account Token
+   * @see {@link https://help.tago.io/portal/en/kb/articles/495-account-token} Profile Token
    *
    * @example
    * ```typescript
    * const resources = new Resources({ token: "YOUR-PROFILE-TOKEN" });
-   * const result = await resources.profiles.tokenList("profile-id-123", {
-   *   page: 1,
-   *   amount: 20,
-   *   fields: ["name", "token", "permission"]
-   * });
-   * console.log(result); // [ { name: 'Token #1', token: 'token-value', permission: 'full', ... }, ... ]
+   * const result = await resources.profiles.tokenList("profile-id-123", { page: 1, amount: 20 });
+   * console.log(result); // [ { id: 'token-id-456', name: 'Token #1', permission: 'full', ... }, ... ]
    * ```
    */
   public async tokenList(profileID: GenericID, queryObj?: ListTokenQuery): Promise<Partial<ProfileTokenDataList>[]> {
@@ -341,7 +337,7 @@ class Profile extends TagoIOModule<GenericModuleParams> {
   /**
    * Creates a new authentication token for the specified profile.
    *
-   * @see {@link https://help.tago.io/portal/en/kb/articles/495-account-token} Account Token
+   * @see {@link https://help.tago.io/portal/en/kb/articles/495-account-token} Profile Token
    * @see {@link https://help.tago.io/portal/en/kb/articles/526-two-factor-authentication} Two-Factor Authentication (2FA)
    *
    * @example
@@ -354,7 +350,8 @@ class Profile extends TagoIOModule<GenericModuleParams> {
    *   email: "example@email.com",
    *   password: "your-password"
    *  });
-   * console.log(result); // { token: 'token-value', name: 'API Access', ... }
+   * // Store the token value now: it is shown only once. Use the id to delete the token later.
+   * console.log(result); // { id: 'token-id-456', token: 'tagop_...', name: 'API Access', permission: 'full', ... }
    * ```
    */
   public async tokenCreate(
@@ -377,7 +374,7 @@ class Profile extends TagoIOModule<GenericModuleParams> {
    *
    * Pass the token id, as `tokenList` and `tokenCreate` answer it. The token value is also accepted.
    *
-   * @see {@link https://help.tago.io/portal/en/kb/articles/495-account-token} Account Token
+   * @see {@link https://help.tago.io/portal/en/kb/articles/495-account-token} Profile Token
    *
    * @example
    * ```typescript
