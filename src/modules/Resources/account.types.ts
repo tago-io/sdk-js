@@ -1,4 +1,4 @@
-import type { GenericID } from "../../common/common.types.ts";
+import type { ExpireTimeOption, GenericID } from "../../common/common.types.ts";
 import type { ProfileListInfo } from "./profile.types.ts";
 
 interface AccountCreateInfo {
@@ -82,6 +82,10 @@ interface TokenCreateInfo {
   otp_type: OTPType;
   /** Name of the token */
   name: string;
+  /** When the token expires, such as "never". */
+  expire_time?: ExpireTimeOption;
+  /** Where the token is created from. Leave it out to create an API token. */
+  origin?: string;
 }
 
 export type { AccountInfo, AccountCreateInfo, LoginResponse, TokenCreateInfo, OTPType, LoginCredentials };

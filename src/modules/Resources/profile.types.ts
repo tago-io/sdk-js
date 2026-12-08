@@ -1,4 +1,4 @@
-import type { GenericID } from "../../common/common.types.ts";
+import type { ExpireTimeOption, GenericID, GenericToken, PermissionOption } from "../../common/common.types.ts";
 import type { BillingService } from "./billing.types.ts";
 
 interface ProfileListInfo {
@@ -163,6 +163,41 @@ type ProfileTeam = {
   name: string;
 };
 
+/** A Profile Token as listed by `profiles.tokenList`. */
+interface ProfileTokenDataList {
+  /** Id of the token. Use it to delete the token. */
+  id: GenericID;
+  name: string;
+  permission: PermissionOption;
+  /** Where the token was created, such as `api`. */
+  origin: string;
+  expire_time: ExpireTimeOption;
+  created_at: Date;
+  created_by: string | null;
+  /** Last time the token authorized a request, or `null` when it was never used. */
+  last_used_at: Date | null;
+  /**
+   * Older servers answer the token value here. Newer servers answer the token id, since the value is only shown
+   * once, when the token is created.
+   */
+  token?: string;
+}
+
+/** The answer of `profiles.tokenCreate`. The token value is shown only here; store it safely. */
+type ProfileTokenCreateResponse = {
+  /** Id of the token. Use it to delete the token. */
+  id: GenericID;
+  /** The token value. */
+  token: GenericToken;
+  name: string;
+  /** Where the token was created, such as `api`. */
+  origin: string;
+  expire_date: ExpireTimeOption;
+  permission: PermissionOption;
+  /** Last time the token authorized a request; `null` for a new token. */
+  last_used_at: Date | null;
+};
+
 export type {
   ProfileListInfo,
   ProfileAddOns,
@@ -174,4 +209,6 @@ export type {
   AddonInfo,
   ProfileSummary,
   StatisticsDate,
+  ProfileTokenDataList,
+  ProfileTokenCreateResponse,
 };

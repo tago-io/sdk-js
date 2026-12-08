@@ -1,12 +1,4 @@
-import type {
-  Authenticator,
-  GenericID,
-  GenericToken,
-  ListTokenQuery,
-  TokenCreateResponse,
-  TokenData,
-  TokenDataList,
-} from "../../common/common.types.ts";
+import type { Authenticator, GenericID, ListTokenQuery, TokenData } from "../../common/common.types.ts";
 import TagoIOModule, { type GenericModuleParams } from "../../common/TagoIOModule.ts";
 import dateParser from "../Utils/dateParser.ts";
 import type { BillingAddOn } from "./billing.types.ts";
@@ -18,6 +10,8 @@ import type {
   ProfileInfo,
   ProfileListInfo,
   ProfileSummary,
+  ProfileTokenCreateResponse,
+  ProfileTokenDataList,
   ProfileTeam,
   StatisticsDate,
   UsageStatistic,
@@ -326,20 +320,20 @@ class Profile extends TagoIOModule<GenericModuleParams> {
    * console.log(result); // [ { name: 'Token #1', token: 'token-value', permission: 'full', ... }, ... ]
    * ```
    */
-  public async tokenList(profileID: GenericID, queryObj?: ListTokenQuery): Promise<Partial<TokenDataList>[]> {
-    let result = await this.doRequest<Partial<TokenDataList>[]>({
+  public async tokenList(profileID: GenericID, queryObj?: ListTokenQuery): Promise<Partial<ProfileTokenDataList>[]> {
+    let result = await this.doRequest<Partial<ProfileTokenDataList>[]>({
       path: `/profile/${profileID}/token`,
       method: "GET",
       params: {
         page: queryObj?.page || 1,
-        fields: queryObj?.fields || ["name", "token", "permission"],
+        fields: queryObj?.fields || ["id", "name", "token", "permission"],
         filter: queryObj?.filter || {},
         amount: queryObj?.amount || 20,
         orderBy: queryObj?.orderBy ? `${queryObj.orderBy[0]},${queryObj.orderBy[1]}` : "created_at,desc",
       },
     });
 
-    result = result.map((data) => dateParser(data, ["last_authorization", "expire_time", "created_at"]));
+    result = result.map((data) => dateParser(data, ["expire_time", "created_at", "last_used_at"]));
 
     return result;
   }
@@ -363,8 +357,11 @@ class Profile extends TagoIOModule<GenericModuleParams> {
    * console.log(result); // { token: 'token-value', name: 'API Access', ... }
    * ```
    */
-  public async tokenCreate(profileID: GenericID, tokenParams: TokenData & Authenticator): Promise<TokenCreateResponse> {
-    let result = await this.doRequest<TokenCreateResponse>({
+  public async tokenCreate(
+    profileID: GenericID,
+    tokenParams: TokenData & Authenticator
+  ): Promise<ProfileTokenCreateResponse> {
+    let result = await this.doRequest<ProfileTokenCreateResponse>({
       path: `/profile/${profileID}/token`,
       method: "POST",
       body: tokenParams,
@@ -378,18 +375,20 @@ class Profile extends TagoIOModule<GenericModuleParams> {
   /**
    * Revokes and removes an authentication token from the profile.
    *
+   * Pass the token id, as `tokenList` and `tokenCreate` answer it. The token value is also accepted.
+   *
    * @see {@link https://help.tago.io/portal/en/kb/articles/495-account-token} Account Token
    *
    * @example
    * ```typescript
    * const resources = new Resources({ token: "YOUR-PROFILE-TOKEN" });
-   * const result = await resources.profiles.tokenDelete("profile-id-123", "token-xyz");
+   * const result = await resources.profiles.tokenDelete("profile-id-123", "token-id-456");
    * console.log(result); // Token Successfully Removed
    * ```
    */
-  public async tokenDelete(profileId: string, token: GenericToken): Promise<string> {
+  public async tokenDelete(profileId: string, tokenID: GenericID): Promise<string> {
     const result = await this.doRequest<string>({
-      path: `/profile/${profileId}/token/${token}`,
+      path: `/profile/${profileId}/token/${tokenID}`,
       method: "DELETE",
     });
 
