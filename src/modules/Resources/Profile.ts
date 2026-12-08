@@ -1,4 +1,4 @@
-import type { Authenticator, GenericID, ListTokenQuery, TokenData } from "../../common/common.types.ts";
+import type { Authenticator, GenericID, TokenData } from "../../common/common.types.ts";
 import TagoIOModule, { type GenericModuleParams } from "../../common/TagoIOModule.ts";
 import dateParser from "../Utils/dateParser.ts";
 import type { BillingAddOn } from "./billing.types.ts";
@@ -12,6 +12,7 @@ import type {
   ProfileSummary,
   ProfileTokenCreateResponse,
   ProfileTokenDataList,
+  ProfileTokenListQuery,
   ProfileTeam,
   StatisticsDate,
   UsageStatistic,
@@ -312,11 +313,18 @@ class Profile extends TagoIOModule<GenericModuleParams> {
    * @example
    * ```typescript
    * const resources = new Resources({ token: "YOUR-PROFILE-TOKEN" });
-   * const result = await resources.profiles.tokenList("profile-id-123", { page: 1, amount: 20 });
-   * console.log(result); // [ { id: 'token-id-456', name: 'Token #1', permission: 'full', ... }, ... ]
+   * const result = await resources.profiles.tokenList("profile-id-123", {
+   *   page: 1,
+   *   amount: 20,
+   *   fields: ["id", "name", "permission", "last_used_at"],
+   * });
+   * console.log(result); // [ { id: 'token-id-456', name: 'Token #1', permission: 'full', last_used_at: Date }, ... ]
    * ```
    */
-  public async tokenList(profileID: GenericID, queryObj?: ListTokenQuery): Promise<Partial<ProfileTokenDataList>[]> {
+  public async tokenList(
+    profileID: GenericID,
+    queryObj?: ProfileTokenListQuery
+  ): Promise<Partial<ProfileTokenDataList>[]> {
     let result = await this.doRequest<Partial<ProfileTokenDataList>[]>({
       path: `/profile/${profileID}/token`,
       method: "GET",
@@ -364,7 +372,7 @@ class Profile extends TagoIOModule<GenericModuleParams> {
       body: tokenParams,
     });
 
-    result = dateParser(result, ["expire_date"]);
+    result = dateParser(result, ["expire_time"]);
 
     return result;
   }

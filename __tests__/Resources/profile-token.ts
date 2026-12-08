@@ -26,6 +26,23 @@ const handlers = [
       ],
     });
   }),
+  http.post(`https://api.tago.io/profile/${PROFILE_ID}/token`, () => {
+    return HttpResponse.json({
+      status: true,
+      result: {
+        token: "tagop_example",
+        id: TOKEN_ID,
+        name: "API Access",
+        profile: PROFILE_ID,
+        permission: "full",
+        origin: "api",
+        created_by: "account-id",
+        renew_count: 0,
+        last_used_at: null,
+        expire_time: "2027-03-01T00:00:00.000Z",
+      },
+    });
+  }),
   http.delete(`https://api.tago.io/profile/${PROFILE_ID}/token/:tokenID`, ({ request }) => {
     lastDeletePath = new URL(request.url).pathname;
     return HttpResponse.json({ status: true, result: "Token Successfully Removed" });
@@ -68,6 +85,21 @@ describe("Resources profile tokens", () => {
     expect(result[0].last_used_at).toBeInstanceOf(Date);
     expect((result[0].last_used_at as Date).toISOString()).toBe("2026-12-01T10:00:00.000Z");
     expect(result[1].last_used_at).toBeNull();
+  });
+
+  test("tokenCreate parses expire_time as a Date", async () => {
+    const resources = new Resources({ token: "test", region: "us-e1" });
+
+    const result = await resources.profiles.tokenCreate(PROFILE_ID, {
+      name: "API Access",
+      permission: "full",
+      email: "user@example.com",
+      password: "password",
+    });
+
+    expect(result.id).toBe(TOKEN_ID);
+    expect(result.expire_time).toBeInstanceOf(Date);
+    expect(result.expire_time?.toISOString()).toBe("2027-03-01T00:00:00.000Z");
   });
 
   test("tokenDelete sends the token id in the path", async () => {

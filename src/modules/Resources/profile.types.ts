@@ -1,4 +1,4 @@
-import type { ExpireTimeOption, GenericID, GenericToken, PermissionOption } from "../../common/common.types.ts";
+import type { ExpireTimeOption, GenericID, GenericToken, PermissionOption, Query } from "../../common/common.types.ts";
 import type { BillingService } from "./billing.types.ts";
 
 interface ProfileListInfo {
@@ -183,19 +183,30 @@ interface ProfileTokenDataList {
   token?: string;
 }
 
+/** Query for `profiles.tokenList`. */
+interface ProfileTokenListQuery extends Query<
+  ProfileTokenDataList,
+  "name" | "permission" | "expire_time" | "created_at" | "last_used_at"
+> {}
+
 /** The answer of `profiles.tokenCreate`. The token value is shown only here; store it safely. */
 type ProfileTokenCreateResponse = {
-  /** Id of the token. Use it to delete the token. */
-  id: GenericID;
   /** The token value. */
   token: GenericToken;
+  /** Id of the token. Use it to delete the token. */
+  id: GenericID;
   name: string;
+  /** Id of the profile that owns the token. */
+  profile: GenericID;
+  permission: PermissionOption;
   /** Where the token was created, such as `api`. */
   origin: string;
-  expire_date: ExpireTimeOption;
-  permission: PermissionOption;
+  created_by: string | null;
+  renew_count: number;
   /** Last time the token authorized a request; `null` for a new token. */
   last_used_at: Date | null;
+  /** When the token expires. Absent when the token never expires. */
+  expire_time?: Date;
 };
 
 export type {
@@ -211,4 +222,5 @@ export type {
   StatisticsDate,
   ProfileTokenDataList,
   ProfileTokenCreateResponse,
+  ProfileTokenListQuery,
 };
