@@ -1,6 +1,6 @@
 {
   "name": "@tago-io/sdk",
-  "version": "12.3.9",
+  "version": "12.3.10",
   "description": "TagoIO SDK for JavaScript in the browser and Node.js",
   "author": "TagoIO Inc.",
   "homepage": "https://tago.io",
@@ -78,9 +78,9 @@
     "vitest": "3.2.6"
   },
   "dependencies": {
-    "nanoid": "5.1.5",
-    "papaparse": "5.5.3",
-    "qs": "6.15.2"
+    "nanoid": "5.1.16",
+    "papaparse": "5.7.1",
+    "qs": "6.17.1"
   },
   "optionalDependencies": {
     "eventsource": "4.0.0"
