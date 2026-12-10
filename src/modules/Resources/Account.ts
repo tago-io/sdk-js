@@ -106,8 +106,6 @@ class Account extends TagoIOModule<GenericModuleParams> {
   /**
    * Retrieve list of profiles for login and do Login.
    *
-   * @deprecated Email and password login through the SDK will be retired. Create a Profile Token in the TagoIO Admin.
-   *
    * @example
    * ```typescript
    * const account = new Account({ token: "YOUR-PROFILE-TOKEN" });
@@ -242,8 +240,6 @@ class Account extends TagoIOModule<GenericModuleParams> {
   /**
    * Request the PIN Code for a given OTP Type.
    *
-   * @deprecated Email and password login through the SDK will be retired. Create a Profile Token in the TagoIO Admin.
-   *
    * @example
    * ```typescript
    * const account = new Account({ token: "YOUR-PROFILE-TOKEN" });
@@ -271,7 +267,7 @@ class Account extends TagoIOModule<GenericModuleParams> {
    * Enable OTP for a given OTP Type.
    * You will be requested to confirm the operation with a pin code.
    *
-   * @deprecated Profile Tokens can't manage two-factor authentication. Use the TagoIO Admin.
+   * Needs a token from an email and password sign-in. A Profile Token created for the API is refused.
    *
    * @see {@link https://help.tago.io/portal/en/kb/articles/526-two-factor-authentication} Two-factor Authentication (2FA)
    *
@@ -297,7 +293,7 @@ class Account extends TagoIOModule<GenericModuleParams> {
    * Disable OTP for a given OTP Type.
    * Send the pin code of the second factor being disabled.
    *
-   * @deprecated Profile Tokens can't manage two-factor authentication. Use the TagoIO Admin.
+   * Needs a token from an email and password sign-in. A Profile Token created for the API is refused.
    *
    * @see {@link https://help.tago.io/portal/en/kb/articles/526-two-factor-authentication} Two-factor Authentication (2FA)
    *
@@ -325,7 +321,7 @@ class Account extends TagoIOModule<GenericModuleParams> {
   /**
    * Confirm OTP enabling process for a given OTP Type.
    *
-   * @deprecated Profile Tokens can't manage two-factor authentication. Use the TagoIO Admin.
+   * Needs a token from an email and password sign-in. A Profile Token created for the API is refused.
    *
    * @see {@link https://help.tago.io/portal/en/kb/articles/526-two-factor-authentication} Two-factor Authentication (2FA)
    *
