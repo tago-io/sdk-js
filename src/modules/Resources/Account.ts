@@ -79,7 +79,7 @@ class Account extends TagoIOModule<GenericModuleParams> {
   /**
    * Generates and retrieves a new token for the account.
    *
-   * @see {@link https://help.tago.io/portal/en/kb/articles/495-account-token} Account Token
+   * @see {@link https://help.tago.io/portal/en/kb/articles/495-account-token} Profile Token
    *
    * @example
    * ```typescript
@@ -267,6 +267,8 @@ class Account extends TagoIOModule<GenericModuleParams> {
    * Enable OTP for a given OTP Type.
    * You will be requested to confirm the operation with a pin code.
    *
+   * Needs a token from an email and password sign-in. A Profile Token created for the API is refused.
+   *
    * @see {@link https://help.tago.io/portal/en/kb/articles/526-two-factor-authentication} Two-factor Authentication (2FA)
    *
    * @example
@@ -289,21 +291,29 @@ class Account extends TagoIOModule<GenericModuleParams> {
 
   /**
    * Disable OTP for a given OTP Type.
+   * Send the current pin code of the second factor being disabled, or an unused recovery code. Current servers
+   * require it; older servers ignore it.
+   *
+   * Needs a token from an email and password sign-in. A Profile Token created for the API is refused.
    *
    * @see {@link https://help.tago.io/portal/en/kb/articles/526-two-factor-authentication} Two-factor Authentication (2FA)
    *
    * @example
    * ```typescript
    * const account = new Account({ token: "YOUR-PROFILE-TOKEN" });
-   * const result = await account.disableOTP({ email: "user@example.com", password: "password" }, "sms");
+   * const result = await account.disableOTP({ email: "user@example.com", password: "password" }, "sms", "123456");
    * console.log(result);
    * ```
    */
-  public async disableOTP(credentials: { email: string; password: string }, typeOTP: OTPType): Promise<string> {
+  public async disableOTP(
+    credentials: { email: string; password: string },
+    typeOTP: OTPType,
+    pinCode?: string
+  ): Promise<string> {
     const result = await this.doRequest<string>({
       path: `/account/otp/${typeOTP}/disable`,
       method: "POST",
-      body: credentials,
+      body: { ...credentials, pin_code: pinCode },
     });
 
     return result;
@@ -311,6 +321,8 @@ class Account extends TagoIOModule<GenericModuleParams> {
 
   /**
    * Confirm OTP enabling process for a given OTP Type.
+   *
+   * Needs a token from an email and password sign-in. A Profile Token created for the API is refused.
    *
    * @see {@link https://help.tago.io/portal/en/kb/articles/526-two-factor-authentication} Two-factor Authentication (2FA)
    *

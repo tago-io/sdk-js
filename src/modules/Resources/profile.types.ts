@@ -1,4 +1,4 @@
-import type { GenericID } from "../../common/common.types.ts";
+import type { ExpireTimeOption, GenericID, GenericToken, PermissionOption, Query } from "../../common/common.types.ts";
 import type { BillingService } from "./billing.types.ts";
 
 interface ProfileListInfo {
@@ -163,6 +163,60 @@ type ProfileTeam = {
   name: string;
 };
 
+/** A Profile Token as listed by `profiles.tokenList`. */
+interface ProfileTokenDataList {
+  /** Id of the token. Use it to delete the token. */
+  id: GenericID;
+  name: string;
+  permission: PermissionOption;
+  /** Where the token was created, such as `api`. Not available as a list field. */
+  origin?: string;
+  expire_time: ExpireTimeOption;
+  created_at: Date;
+  created_by: string | null;
+  /** Last time the token authorized a request, or `null` when it was never used. */
+  last_used_at: Date | null;
+  /**
+   * The token value, answered by older servers only. Newer servers show the value once, when the token is created,
+   * and never list it: asking for `token` answers `id` instead.
+   */
+  token?: string;
+}
+
+/**
+ * Query for `profiles.tokenList`. Sorts by `name`, `permission` or `created_at`; filters by `name`, `permission` or
+ * `token`.
+ */
+interface ProfileTokenListQuery extends Omit<
+  Query<ProfileTokenDataList, "name" | "permission" | "created_at">,
+  "fields" | "filter"
+> {
+  /** Fields to answer. */
+  fields?: Exclude<keyof ProfileTokenDataList, "origin">[];
+  /** Filter object. `token` matches the whole token value. */
+  filter?: Partial<Pick<ProfileTokenDataList, "name" | "permission" | "token">>;
+}
+
+/** The answer of `profiles.tokenCreate`. The token value is shown only here; store it safely. */
+type ProfileTokenCreateResponse = {
+  /** The token value. */
+  token: GenericToken;
+  /** Id of the token. Use it to delete the token. */
+  id: GenericID;
+  name: string;
+  /** Id of the profile that owns the token. */
+  profile: GenericID;
+  permission: PermissionOption;
+  /** Where the token was created, such as `api`. */
+  origin: string;
+  created_by: string | null;
+  renew_count: number;
+  /** Last time the token authorized a request; `null` for a new token. */
+  last_used_at: Date | null;
+  /** When the token expires. Absent when the token never expires. */
+  expire_time?: Date;
+};
+
 export type {
   ProfileListInfo,
   ProfileAddOns,
@@ -174,4 +228,7 @@ export type {
   AddonInfo,
   ProfileSummary,
   StatisticsDate,
+  ProfileTokenDataList,
+  ProfileTokenCreateResponse,
+  ProfileTokenListQuery,
 };

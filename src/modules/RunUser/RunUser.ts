@@ -353,15 +353,22 @@ class RunUser extends TagoIOModule<GenericModuleParams> {
   }
 
   /**
-   * Enable OTP for a given OTP Type
+   * Disable OTP for a given OTP Type
    * @param credentials Credentials
    * @param typeOTP authenticator, sms or email
+   * @param pinCode current pin code of the second factor being disabled. Current servers require it; older servers
+   * ignore it.
    */
-  public async disableOTP(tagoIORunURL: string, credentials: RunUserCredentials, typeOTP: OTPType): Promise<string> {
+  public async disableOTP(
+    tagoIORunURL: string,
+    credentials: RunUserCredentials,
+    typeOTP: OTPType,
+    pinCode?: string
+  ): Promise<string> {
     const result = await this.doRequest<string>({
       path: `/run/${tagoIORunURL}/otp/${typeOTP}/disable`,
       method: "POST",
-      body: credentials,
+      body: { ...credentials, pin_code: pinCode },
     });
 
     return result;
