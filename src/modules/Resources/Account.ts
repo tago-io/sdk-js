@@ -291,7 +291,8 @@ class Account extends TagoIOModule<GenericModuleParams> {
 
   /**
    * Disable OTP for a given OTP Type.
-   * Send the pin code of the second factor being disabled.
+   * Send the current pin code of the second factor being disabled, or an unused recovery code. Current servers
+   * require it; older servers ignore it.
    *
    * Needs a token from an email and password sign-in. A Profile Token created for the API is refused.
    *

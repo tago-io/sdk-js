@@ -356,7 +356,8 @@ class RunUser extends TagoIOModule<GenericModuleParams> {
    * Disable OTP for a given OTP Type
    * @param credentials Credentials
    * @param typeOTP authenticator, sms or email
-   * @param pinCode pin code of the second factor being disabled
+   * @param pinCode current pin code of the second factor being disabled. Current servers require it; older servers
+   * ignore it.
    */
   public async disableOTP(
     tagoIORunURL: string,

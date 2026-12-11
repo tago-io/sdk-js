@@ -169,16 +169,16 @@ interface ProfileTokenDataList {
   id: GenericID;
   name: string;
   permission: PermissionOption;
-  /** Where the token was created, such as `api`. */
-  origin: string;
+  /** Where the token was created, such as `api`. Not available as a list field. */
+  origin?: string;
   expire_time: ExpireTimeOption;
   created_at: Date;
   created_by: string | null;
   /** Last time the token authorized a request, or `null` when it was never used. */
   last_used_at: Date | null;
   /**
-   * Older servers answer the token value here. Newer servers answer the token id, since the value is only shown
-   * once, when the token is created.
+   * The token value, answered by older servers only. Newer servers show the value once, when the token is created,
+   * and never list it: asking for `token` answers `id` instead.
    */
   token?: string;
 }
@@ -189,9 +189,11 @@ interface ProfileTokenDataList {
  */
 interface ProfileTokenListQuery extends Omit<
   Query<ProfileTokenDataList, "name" | "permission" | "created_at">,
-  "filter"
+  "fields" | "filter"
 > {
-  /** Filter object. */
+  /** Fields to answer. */
+  fields?: Exclude<keyof ProfileTokenDataList, "origin">[];
+  /** Filter object. `token` matches the whole token value. */
   filter?: Partial<Pick<ProfileTokenDataList, "name" | "permission" | "token">>;
 }
 

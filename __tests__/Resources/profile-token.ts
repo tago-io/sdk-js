@@ -17,7 +17,6 @@ const handlers = [
       result: [
         {
           id: TOKEN_ID,
-          token: TOKEN_ID,
           name: "Token #1",
           permission: "full",
           last_used_at: "2026-12-01T10:00:00.000Z",
