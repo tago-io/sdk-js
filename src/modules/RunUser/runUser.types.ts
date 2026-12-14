@@ -63,6 +63,16 @@ interface RunNotificationInfo {
   buttons_autodisable: boolean;
 }
 
+interface RunUserPasskey {
+  id: GenericID;
+  /** Label the user gave the passkey, or `null` when it has none. */
+  name: string | null;
+  /** TagoRUN address the passkey signs in on. */
+  host: string;
+  created_at: Date;
+  last_used_at: Date | null;
+}
+
 export type {
   RunUserInfo,
   RunUserCreateInfo,
@@ -71,4 +81,5 @@ export type {
   RunUserCredentials,
   RunUserLoginResponse,
   RunNotificationInfo,
+  RunUserPasskey,
 };

@@ -65,6 +65,10 @@ interface RunInfo {
       sms: boolean;
       email: boolean;
     };
+    /** Lets TagoRUN users sign in with a passkey. Absent means off. */
+    passkeys?: {
+      enabled: boolean;
+    };
   };
   signin_buttons: {
     label: string;

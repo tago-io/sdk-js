@@ -11,6 +11,7 @@ import type {
   RunUserInfo,
   RunUserLogin,
   RunUserLoginResponse,
+  RunUserPasskey,
 } from "./runUser.types.ts";
 import SDB from "./SDB.ts";
 
@@ -385,6 +386,56 @@ class RunUser extends TagoIOModule<GenericModuleParams> {
       body: {
         pin_code: pinCode,
       },
+    });
+
+    return result;
+  }
+
+  /**
+   * List the user's passkeys on every address of the TagoRUN.
+   * Passkeys are created and used for sign-in in the TagoRUN portal itself; the SDK only lists, renames and removes
+   * them. The request fails when passkeys are off on the TagoRUN.
+   * @param tagoIORunURL TagoRUN address without http
+   */
+  public async passkeyList(tagoIORunURL: string): Promise<RunUserPasskey[]> {
+    let result = await this.doRequest<RunUserPasskey[]>({
+      path: `/run/${tagoIORunURL}/passkeys`,
+      method: "GET",
+    });
+    result = result.map((data) => dateParser(data, ["created_at", "last_used_at"]));
+
+    return result;
+  }
+
+  /**
+   * Rename a passkey of the user.
+   * Passkeys are created and used for sign-in in the TagoRUN portal itself.
+   * @param tagoIORunURL TagoRUN address without http
+   * @param passkeyID Passkey id
+   * @param name New name, up to 100 characters. An empty string clears it.
+   */
+  public async passkeyRename(tagoIORunURL: string, passkeyID: GenericID, name: string): Promise<RunUserPasskey> {
+    const result = await this.doRequest<RunUserPasskey>({
+      path: `/run/${tagoIORunURL}/passkeys/${passkeyID}`,
+      method: "PUT",
+      body: { name },
+    });
+
+    return dateParser(result, ["created_at", "last_used_at"]);
+  }
+
+  /**
+   * Remove a passkey of the user. The user's password confirms the removal.
+   * Passkeys are created and used for sign-in in the TagoRUN portal itself.
+   * @param tagoIORunURL TagoRUN address without http
+   * @param passkeyID Passkey id
+   * @param password Password of the user
+   */
+  public async passkeyDelete(tagoIORunURL: string, passkeyID: GenericID, password: string): Promise<string> {
+    const result = await this.doRequest<string>({
+      path: `/run/${tagoIORunURL}/passkeys/${passkeyID}`,
+      method: "DELETE",
+      body: { password },
     });
 
     return result;
